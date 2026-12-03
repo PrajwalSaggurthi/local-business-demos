@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spice Route Kitchen (Demo site)</title>
+<meta name="description" content="Sample restaurant website with WhatsApp ordering. Demo only; fictional business.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+:root{--accent:#c2410c;--accent-soft:#ffedd5;--bg:#fffaf3}
+.tabs{display:flex;gap:.5rem;overflow-x:auto;padding:.25rem 0 1rem;position:sticky;top:56px;background:var(--bg);z-index:10}
+.tabs button{flex:none;min-height:44px;border-radius:999px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);font:inherit;font-weight:700;padding:0 1rem;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff}
+.item{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.item h3{display:flex;gap:.5rem;align-items:center}
+.mark{flex:none;width:16px;height:16px;border:2px solid;display:inline-grid;place-items:center;border-radius:3px}
+.mark::after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.veg{color:#15803d}.nonveg{color:#b91c1c}
+.price{font-weight:800;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:.4rem;margin-top:.4rem}
+.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accent);background:#fff;color:var(--accent);font-size:1.3rem;font-weight:700;cursor:pointer}
+.qty output{min-width:1.5rem;text-align:center;font-weight:700}
+.cart{position:sticky;top:110px;align-self:start}
+.cart ul{list-style:none;padding:0;margin:0 0 1rem}
+.cart li{display:flex;justify-content:space-between;gap:.5rem;padding:.4rem 0;border-bottom:1px solid var(--line)}
+.total[hidden]{display:none}.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin-bottom:1rem}
+.layout{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}.layout>*{min-width:0}
+@media(min-width:900px){.layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+@media(max-width:899px){.cart{position:static}}
+.offer{border-left:6px solid var(--accent)}
+.legend{display:flex;gap:1rem;font-size:.9rem;color:var(--muted);margin-bottom:.75rem}
+</style>
+</head>
+<body class="hasbar">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon" role="note">Demo site &mdash; sample business</div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 18h24a12 12 0 0 1-24 0z" fill="#c2410c"/><path d="M10 12c0-3 3-3 3-6M16 12c0-3 3-3 3-6M22 12c0-3 3-3 3-6" stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Spice Route Kitchen</a>
+  <nav aria-label="Main"><ul><li><a href="#menu">Menu</a></li><li><a href="#offers">Offers</a></li><li><a href="#visit">Timings</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag">Dine-in &middot; Takeaway &middot; Delivery</span>
+    <h1>Home-style flavours, hot from the kitchen.</h1>
+    <p class="lead">Build your order below and send it to us on WhatsApp. No app, no sign-up.</p>
+    <div class="btnrow"><a class="btn" href="#menu">See the menu</a><a class="btn ghost" href="tel:+910000000000">Call to order</a></div>
+  </div>
+  <svg viewBox="0 0 320 240" role="img" aria-label="Illustration of a steaming bowl of food">
+    <circle cx="160" cy="120" r="110" fill="#ffedd5"/>
+    <path d="M60 130h200a100 80 0 0 1-200 0z" fill="#c2410c"/><rect x="50" y="122" width="220" height="14" rx="7" fill="#9a3412"/>
+    <path d="M110 100c0-20 20-20 20-40M160 100c0-20 20-20 20-40M210 100c0-20 20-20 20-40" stroke="#f59e0b" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="120" cy="125" r="8" fill="#15803d"/><circle cx="150" cy="122" r="7" fill="#fcd34d"/><circle cx="185" cy="125" r="8" fill="#dc2626"/>
+  </svg>
+</div></section>
+
+<section id="offers"><div class="wrap">
+  <h2>Today's offers</h2>
+  <div class="grid c3">
+    <div class="card offer"><h3>Lunch thali &#8377;149</h3><p>Mon&ndash;Fri, 12&ndash;3 pm. Sample offer.</p></div>
+    <div class="card offer"><h3>Family combo &#8377;599</h3><p>2 mains, 1 biryani, 4 rotis, 1 dessert.</p></div>
+    <div class="card offer"><h3>10% off on WhatsApp orders</h3><p>Over &#8377;500. Sample offer, edit as needed.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="menu"><div class="wrap">
+  <h2>Menu</h2>
+  <div class="legend"><span><span class="mark veg"></span> Veg</span><span><span class="mark nonveg"></span> Non-veg</span></div>
+  <div class="layout">
+    <div>
+      <div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div>
+      <div class="grid" id="items" aria-live="polite"><noscript><p>Please enable JavaScript to use the order cart, or call us.</p></noscript></div>
+    </div>
+    <aside class="card cart" aria-labelledby="cart-h">
+      <h3 id="cart-h">Your order</h3>
+      <p class="hint" id="empty">Your cart is empty. Add items from the menu.</p>
+      <ul id="lines" aria-live="polite"></ul>
+      <div class="total" id="totalrow" hidden><span>Total</span><span id="total">&#8377;0</span></div>
+      <div class="field"><label for="cname">Your name</label><input id="cname" autocomplete="name"><p class="err" id="cname-err"></p></div>
+      <div class="field"><label for="caddr">Address or &ldquo;Pick-up&rdquo;</label><textarea id="caddr" required></textarea><p class="err" id="caddr-err"></p></div>
+      <button class="btn wa" id="send" type="button">Order on WhatsApp</button>
+      <p class="status" id="status" role="status" hidden></p>
+      <p class="hint">Prices are samples. Final bill confirmed on WhatsApp.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <h2>Timings &amp; location</h2>
+  <div class="grid c2">
+    <div class="card"><h3>Open every day</h3><p>Lunch 11:30 am &ndash; 3:30 pm<br>Dinner 6:30 pm &ndash; 11:00 pm</p></div>
+    <div class="card"><h3>Find us</h3><p>7, Sample Street, Example Colony, Sample City 500000</p>
+    <!-- TODO: replace with the client's real Google Maps link. -->
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Example+Colony" target="_blank" rel="noopener">Open in Google Maps</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><p><strong>Demo website</strong> for a fictional business. Dishes, prices and addresses are placeholders. <a href="../index.html">Back to portfolio</a>.</p></div></footer>
+<div class="callbar"><a class="btn ghost" href="tel:+910000000000">Call</a><a class="btn" href="#menu">Menu</a></div>
+<script src="../assets/wa.js"></script>
+<script>
+(function(){
+  // Menu data. Structure text here so other languages can be added later (name: {en, hi, te}).
+  var MENU={
+    "Starters":[["Paneer Tikka",220,"v"],["Veg Spring Rolls",160,"v"],["Chicken 65",250,"n"],["Fish Fingers",280,"n"]],
+    "Mains":[["Dal Tadka",160,"v"],["Palak Paneer",220,"v"],["Butter Chicken",300,"n"],["Mutton Curry",380,"n"]],
+    "Biryani & Rice":[["Veg Biryani",200,"v"],["Chicken Biryani",260,"n"],["Jeera Rice",120,"v"]],
+    "Breads":[["Butter Naan",40,"v"],["Tandoori Roti",25,"v"],["Garlic Naan",55,"v"]],
+    "Desserts & Drinks":[["Gulab Jamun (2 pc)",80,"v"],["Sweet Lassi",70,"v"],["Fresh Lime Soda",60,"v"]]
+  };
+  var cart={},cats=Object.keys(MENU),cur=cats[0];
+  var $=function(i){return document.getElementById(i)};
+  var rs=function(n){return "₹"+n};
+  function tabs(){
+    $("tabs").innerHTML="";
+    cats.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.setAttribute("aria-pressed",c===cur);b.onclick=function(){cur=c;tabs();items()};$("tabs").appendChild(b)});
+  }
+  function items(){
+    var box=$("items");box.innerHTML="";
+    MENU[cur].forEach(function(it,i){
+      var k=cur+"|"+i,q=cart[k]?cart[k].q:0,d=document.createElement("div");d.className="card item";
+      d.innerHTML='<div><h3><span class="mark '+(it[2]==="v"?"veg":"nonveg")+'" role="img" aria-label="'+(it[2]==="v"?"Vegetarian":"Non-vegetarian")+'"></span><span></span></h3><span class="price">'+rs(it[1])+'</span></div><div class="qty"><button type="button" aria-label="Remove one"></button><output aria-live="polite">'+q+'</output><button type="button" aria-label="Add one"></button></div>';
+      d.querySelector("h3 span:last-child").textContent=it[0];
+      var bs=d.querySelectorAll("button");bs[0].textContent="−";bs[1].textContent="+";
+      bs[0].setAttribute("aria-label","Remove one "+it[0]);bs[1].setAttribute("aria-label","Add one "+it[0]);
+      bs[0].onclick=function(){chg(k,it,-1)};bs[1].onclick=function(){chg(k,it,1)};
+      box.appendChild(d);
+    });
+  }
+  function chg(k,it,n){
+    var q=(cart[k]?cart[k].q:0)+n;
+    if(q<=0)delete cart[k];else cart[k]={n:it[0],p:it[1],q:q};
+    items();draw();
+  }
+  function draw(){
+    var ks=Object.keys(cart),t=0,ul=$("lines");ul.innerHTML="";
+    ks.forEach(function(k){var c=cart[k];t+=c.p*c.q;var li=document.createElement("li");var a=document.createElement("span");a.textContent=c.q+" × "+c.n;var b=document.createElement("span");b.textContent=rs(c.p*c.q);li.append(a,b);ul.appendChild(li)});
+    $("empty").hidden=ks.length>0;$("totalrow").hidden=!ks.length;$("total").textContent=rs(t);
+    $("send").setAttribute("aria-disabled",ks.length?"false":"true");
+    return t;
+  }
+  $("send").onclick=function(){
+    var ks=Object.keys(cart),st=$("status");
+    if(!ks.length){st.hidden=false;st.textContent="Add at least one item first.";return}
+    var a=$("caddr");
+    if(!a.value.trim()){a.setAttribute("aria-invalid","true");$("caddr-err").textContent="Enter your address or type Pick-up.";a.focus();return}
+    a.setAttribute("aria-invalid","false");$("caddr-err").textContent="";
+    var t=draw(),lines=ks.map(function(k){var c=cart[k];return "- "+c.q+" x "+c.n+" = "+rs(c.p*c.q)});
+    var msg="Hello Spice Route Kitchen, I would like to order:\n"+lines.join("\n")+"\nTotal: "+rs(t)+"\nName: "+($("cname").value.trim()||"-")+"\nAddress/Pick-up: "+a.value.trim();
+    var url=waLink(msg);
+    st.hidden=false;st.textContent="";st.append("Opening WhatsApp… If nothing opens, ");
+    var l=document.createElement("a");l.href=url;l.target="_blank";l.rel="noopener";l.textContent="tap here";st.append(l,".");
+    window.open(url,"_blank","noopener");
+  };
+  tabs();items();draw();
+})();
+</script>
+</body>
+</html>

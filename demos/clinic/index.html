@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunrise Family Clinic (Demo site)</title>
+<meta name="description" content="Sample website for a family clinic. Demo only; fictional business.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+:root{--accent:#0f766e;--accent-soft:#e0f5f1}
+.doc svg{width:72px;height:72px;margin-bottom:.5rem}
+.hours td:first-child{font-weight:600}
+.map{background:repeating-linear-gradient(45deg,#e8f1ee,#e8f1ee 12px,#dcebe6 12px,#dcebe6 24px);border-radius:var(--radius);padding:2rem 1rem;text-align:center;border:1px solid var(--line)}
+</style>
+</head>
+<body class="hasbar">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon" role="note">Demo site &mdash; sample business</div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="8" fill="#f59e0b"/><path d="M16 3v5M5 8l3 3M27 8l-3 3M2 18h5M25 18h5" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/><path d="M13 18h6M16 15v6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>Sunrise Family Clinic</a>
+  <nav aria-label="Main"><ul><li><a href="#doctors">Doctors</a></li><li><a href="#services">Services</a></li><li><a href="#book">Book</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag">Open 6 days a week</span>
+    <h1>Caring for your whole family, close to home.</h1>
+    <p class="lead">General medicine, children's care and women's health under one roof. Short waiting times and clear explanations.</p>
+    <ul class="facts">
+      <li><span aria-hidden="true">🕘</span><span><strong>Mon&ndash;Sat:</strong> 9:00 am &ndash; 1:00 pm, 5:00 pm &ndash; 8:30 pm<br><strong>Sunday:</strong> closed (emergency calls only)</span></li>
+      <li><span aria-hidden="true">📍</span><span>12, Example Road, Sample Nagar, Sample City 500000</span></li>
+    </ul>
+    <div class="btnrow">
+      <a class="btn" href="#book">Request appointment</a>
+      <a class="btn ghost" href="tel:+910000000000">Call 00000 00000</a>
+    </div>
+  </div>
+  <svg viewBox="0 0 320 260" role="img" aria-label="Illustration of a clinic building with a sun rising behind it">
+    <circle cx="230" cy="90" r="60" fill="#fcd34d"/><circle cx="230" cy="90" r="42" fill="#f59e0b"/>
+    <rect x="30" y="100" width="200" height="130" rx="10" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+    <rect x="30" y="100" width="200" height="30" rx="10" fill="#0f766e"/>
+    <rect x="105" y="170" width="50" height="60" fill="#99d5cd"/>
+    <rect x="50" y="145" width="35" height="30" fill="#e0f5f1" stroke="#0f766e" stroke-width="2"/><rect x="175" y="145" width="35" height="30" fill="#e0f5f1" stroke="#0f766e" stroke-width="2"/>
+    <path d="M130 108v14M123 115h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <rect x="0" y="228" width="320" height="6" rx="3" fill="#0f766e" opacity=".3"/>
+  </svg>
+</div></section>
+
+<section id="doctors"><div class="wrap">
+  <h2>Our doctors</h2><p class="lead">Fictional sample profiles for demonstration.</p>
+  <div class="grid c3">
+    <article class="card doc"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#e0f5f1"/><circle cx="36" cy="28" r="12" fill="#0f766e"/><path d="M12 64c4-16 14-20 24-20s20 4 24 20" fill="#0f766e"/></svg><h3>Dr. A. Sample</h3><p><span class="tag">General Physician</span></p><p>15 years of experience. Fever, diabetes, BP and routine check-ups.</p></article>
+    <article class="card doc"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#fef3c7"/><circle cx="36" cy="28" r="12" fill="#d97706"/><path d="M12 64c4-16 14-20 24-20s20 4 24 20" fill="#d97706"/></svg><h3>Dr. B. Example</h3><p><span class="tag">Paediatrician</span></p><p>Newborn care, vaccinations and growth monitoring for children.</p></article>
+    <article class="card doc"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#e0e7ff"/><circle cx="36" cy="28" r="12" fill="#4f46e5"/><path d="M12 64c4-16 14-20 24-20s20 4 24 20" fill="#4f46e5"/></svg><h3>Dr. C. Placeholder</h3><p><span class="tag">Gynaecologist</span></p><p>Antenatal care, women's health and family planning advice.</p></article>
+  </div>
+</div></section>
+
+<section class="alt" id="services"><div class="wrap">
+  <h2>Services</h2>
+  <div class="grid c3">
+    <div class="card"><h3>General consultation</h3><p>Same-day appointments for common illnesses.</p></div>
+    <div class="card"><h3>Vaccinations</h3><p>Child and adult immunisation schedules.</p></div>
+    <div class="card"><h3>Health check-ups</h3><p>Blood sugar, BP, thyroid and full-body packages.</p></div>
+    <div class="card"><h3>Mother &amp; child care</h3><p>Antenatal visits and baby wellness clinics.</p></div>
+    <div class="card"><h3>Diabetes &amp; BP care</h3><p>Regular monitoring with simple diet advice.</p></div>
+    <div class="card"><h3>In-clinic lab</h3><p>Basic tests with reports shared on WhatsApp.</p></div>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="grid c2">
+  <div>
+    <h2>Request an appointment</h2>
+    <p class="lead">Fill this in and it opens WhatsApp with your details ready to send. We will confirm your slot by reply.</p>
+    <div class="tablewrap hours"><table><caption class="hint" style="text-align:left;padding:.5rem .7rem">Clinic hours</caption><tbody>
+      <tr><td>Mon&ndash;Sat</td><td>9:00&ndash;1:00, 5:00&ndash;8:30</td></tr>
+      <tr><td>Sunday</td><td>Closed</td></tr></tbody></table></div>
+  </div>
+  <form id="apptForm" class="card" novalidate>
+    <div class="field"><label for="name">Patient name</label><input id="name" name="name" autocomplete="name" required><p class="err" id="name-err" aria-live="polite"></p></div>
+    <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><p class="err" id="phone-err" aria-live="polite"></p></div>
+    <div class="field"><label for="doctor">Doctor</label><select id="doctor"><option>Any available doctor</option><option>Dr. A. Sample (General)</option><option>Dr. B. Example (Child)</option><option>Dr. C. Placeholder (Women's health)</option></select></div>
+    <div class="field"><label for="date">Preferred date</label><input id="date" type="date" required><p class="err" id="date-err" aria-live="polite"></p></div>
+    <div class="field"><label for="slot">Time</label><select id="slot"><option>Morning (9&ndash;1)</option><option>Evening (5&ndash;8:30)</option></select></div>
+    <div class="field"><label for="reason">Reason (optional)</label><textarea id="reason" maxlength="300"></textarea></div>
+    <button class="btn wa" type="submit">Send on WhatsApp</button>
+    <p class="status" id="status" role="status" hidden>Opening WhatsApp&hellip; If nothing opens, <a id="fallback" href="#" target="_blank" rel="noopener">tap here</a>.</p>
+    <p class="hint">This is a request, not a confirmed booking. For emergencies call a hospital directly.</p>
+  </form>
+  </div>
+</div></section>
+
+<section class="alt" id="visit"><div class="wrap">
+  <h2>Find us</h2>
+  <div class="map"><p>12, Example Road, Sample Nagar, Sample City</p>
+  <!-- TODO: replace the href with the client's real Google Maps share link. No API key needed. -->
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sample+Nagar" target="_blank" rel="noopener">Open in Google Maps</a></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Do I need an appointment?</summary><p>Walk-ins are welcome, but an appointment request helps us keep your waiting time short.</p></details>
+  <details><summary>What should I bring?</summary><p>Previous prescriptions, test reports and a list of medicines you take.</p></details>
+  <details><summary>Do you share reports on WhatsApp?</summary><p>Yes, lab reports can be sent to your number on request.</p></details>
+  <details><summary>Is parking available?</summary><p>Sample answer: street parking in front of the clinic.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><p><strong>Demo website</strong> for a fictional business. All names, addresses and numbers are placeholders. Built as a sample by <a href="../index.html">our web team</a>.</p></div></footer>
+<div class="callbar"><a class="btn ghost" href="tel:+910000000000">Call</a><a class="btn" href="#book">Book</a></div>
+<script src="../assets/wa.js"></script>
+<script>
+(function(){
+  var f=document.getElementById("apptForm"),d=document.getElementById("date");
+  d.min=new Date().toISOString().slice(0,10);
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!checkForm(f))return;
+    var v=function(i){return document.getElementById(i).value.trim()};
+    var msg="Hello Sunrise Family Clinic, I would like to request an appointment.\nName: "+v("name")+"\nPhone: "+v("phone")+"\nDoctor: "+v("doctor")+"\nDate: "+v("date")+"\nTime: "+v("slot")+(v("reason")?"\nReason: "+v("reason"):"");
+    var url=waLink(msg);
+    document.getElementById("fallback").href=url;
+    document.getElementById("status").hidden=false;
+    window.open(url,"_blank","noopener");
+  });
+})();
+</script>
+</body>
+</html>
